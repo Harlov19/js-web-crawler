@@ -1,5 +1,25 @@
 import { JSDOM } from "jsdom";
 
+export async function crawlPage(currentURL) {
+  try {
+    const response = await fetch(currentURL);
+    if (response.status > 399) {
+      console.log(
+        `Error in fetch with status code:${response.status}  on page :${currentURL}`
+      );
+      return;
+    }
+    const contentType = response.headers.get("Content-type") || "";
+    if (contentType.includes("text/html")) {
+      const html = await response.text();
+      const crawledPages = getURLsFromHTML(html, currentURL);
+    } else {
+      console.log("Skipping non-HTML:", contentType);
+    }
+  } catch (err) {
+    console.log(`fetch error:${err.message} on page :${currentURL}`);
+  }
+}
 export function getURLsFromHTML(HTMLBody, baseURL) {
   const urls = [];
   const dom = new JSDOM(HTMLBody);
