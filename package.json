@@ -1,10 +1,11 @@
 {
   "name": "web-crawler",
+  "type": "module",
   "version": "1.0.0",
   "main": "main.js",
   "scripts": {
     "start": "node main.js",
-    "test": "jest --coverage"
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js"
   },
   "keywords": [],
   "author": "",
